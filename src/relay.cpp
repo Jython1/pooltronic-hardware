@@ -1,52 +1,41 @@
 #include "relay.h"
 
-Relay::Relay(uint8_t bit, bool activeLow) {
+Relay::Relay(volatile uint8_t* ddr, volatile uint8_t* port, uint8_t bit, bool activeLow) {
+    ddrReg = ddr;
+    portReg = port;
     pinBit = bit;
     inverted = activeLow;
     state = false;
-    offAt = 0;
 }
 
 void Relay::begin() {
-    DDRD |= (1 << pinBit);  // Настраиваем бит как выход
-    off();                  // Сразу гарантируем выключенное состояние
+    *ddrReg |= (1 << pinBit);
+    off();
 }
 
 void Relay::on() {
     if (inverted) {
-        PORTD &= ~(1 << pinBit);
+        *portReg &= ~(1 << pinBit);
     } else {
-        PORTD |= (1 << pinBit);
+        *portReg |= (1 << pinBit);
     }
     state = true;
 }
 
 void Relay::off() {
     if (inverted) {
-        PORTD |= (1 << pinBit);
+        *portReg |= (1 << pinBit);
     } else {
-        PORTD &= ~(1 << pinBit);
+        *portReg &= ~(1 << pinBit);
     }
     state = false;
-    offAt = 0;
 }
 
 void Relay::toggle() {
-    PORTD ^= (1 << pinBit);
+    *portReg ^= (1 << pinBit);
     state = !state;
 }
 
 bool Relay::isOn() const {
     return state;
-}
-
-void Relay::onFor(unsigned long ms) {
-    on();
-    offAt = millis() + ms;
-}
-
-void Relay::update() {
-    if (state && offAt != 0 && millis() >= offAt) {
-        off();
-    }
 }
