@@ -10,8 +10,6 @@
 // ==========================================
 
 //TODO: Узнать про то что такое VD19(за что отвечает)
-//TODO: Выяснить что такое thermo
-//TODO: Узнать как запускается дисплей
 
 // ---- Реле на PortA (UV, Pump, Ph-, Thermostat) ----
 // VD10A, VD10B, VD10C, VD10D
@@ -47,10 +45,16 @@
 #define PIN_FAN_BIT    4
 #define PIN_FAN_INV    false
 
+#define PIN_FAN2_REG    &DDRD
+#define PIN_FAN2_PORT   &PORTD
+#define PIN_FAN2_BIT    5
+#define PIN_FAN2_INV    false
+
 // ---- Реле на PortG (Slave) ----
 #define PIN_SLAVE_REG    &DDRG
 #define PIN_SLAVE_PORT   &PORTG
 #define PIN_SLAVE_BIT    4 
 #define PIN_SLAVE_INV    false
+
 
 #endif

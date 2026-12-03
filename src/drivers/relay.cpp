@@ -1,4 +1,4 @@
-#include "relay.h"
+#include "drivers/relay.h"
 
 Relay::Relay(volatile uint8_t* ddr, volatile uint8_t* port, uint8_t bit, bool activeLow) {
     ddrReg = ddr;
@@ -32,8 +32,8 @@ void Relay::off() {
 }
 
 void Relay::toggle() {
-    *portReg ^= (1 << pinBit);
-    state = !state;
+    if (isOn()) off();
+    else on();
 }
 
 bool Relay::isOn() const {
